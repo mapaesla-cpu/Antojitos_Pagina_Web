@@ -1,10 +1,10 @@
 {
   "name": "antojitos_pagina_web",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Bienvenido al repositorio oficial de **Antojitos**, una solución web integral diseñada para la venta en línea de comida rápida, gestión de pedidos en tiempo real, control de inventario de insumos y panel de administración integral.",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest",
     "start": "node server.js"
   },
   "keywords": [],
@@ -22,5 +22,16 @@
     "multer": "^2.1.1",
     "mysql2": "^3.22.3",
     "nodemailer": "^9.0.5"
-  }
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mapaesla-cpu/Antojitos_Pagina_Web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mapaesla-cpu/Antojitos_Pagina_Web/issues"
+  },
+  "homepage": "https://github.com/mapaesla-cpu/Antojitos_Pagina_Web#readme"
 }
