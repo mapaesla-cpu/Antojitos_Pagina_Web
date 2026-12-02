@@ -181,29 +181,20 @@ describeFn('Suite Completa de Pruebas — Proyecto Antojitos', () => {
             assert.strictEqual(res.body.mensaje, 'Contraseña incorrecta');
         });
 
-        testFn('POST /login/registrarse — Debe rechazar con 401 sin token y crear usuario (201) con token válido', async () => {
+        testFn('POST /login/registrarse — Debe crear usuario (201) sin requerir token previo (registro desde login)', async () => {
             const nuevoUsuario = {
                 nombre: 'Empleado Nuevo',
                 correo: 'empleado@antojitos.com',
                 contrasena: 'password123',
-                rol: 'admin'
+                rol: 'Trabajador'
             };
 
-            // Sin token
-            const resSinToken = await ejecutarEndpoint([verificarToken, authController.registrarse], {
-                body: nuevoUsuario
-            });
-            assert.strictEqual(resSinToken.status, 401);
-            assert.strictEqual(resSinToken.body.error, 'Token no proporcionado');
-
-            // Con token válido
             usuarioModel.crearUsuario = async () => ({ insertId: 2 });
-            const resConToken = await ejecutarEndpoint([verificarToken, authController.registrarse], {
-                headers: headerAuth,
+            const res = await ejecutarEndpoint([authController.registrarse], {
                 body: nuevoUsuario
             });
-            assert.strictEqual(resConToken.status, 201);
-            assert.strictEqual(resConToken.body.mensaje, 'Usuario creado exitosamente!');
+            assert.strictEqual(res.status, 201);
+            assert.strictEqual(res.body.mensaje, 'Usuario creado exitosamente!');
         });
 
         testFn('POST /login/registrarse — Debe responder 400 si el correo ya está registrado (ER_DUP_ENTRY)', async () => {

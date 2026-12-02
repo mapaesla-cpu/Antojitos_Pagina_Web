@@ -25,8 +25,8 @@ const loginLimiter = rateLimit({
 // POST /api/auth/login → Iniciar sesión (con rate limiting)
 router.post('/login', loginLimiter, authController.login);
 
-// POST /api/auth/login/registrarse → Crear nuevo usuario (requiere autenticación)
-router.post('/login/registrarse', verificarToken, authController.registrarse);
+// POST /api/auth/login/registrarse → Crear nuevo usuario (registro desde login.html)
+router.post('/login/registrarse', authController.registrarse);
 
 // POST /api/auth/login/recuperar-contrasena → Recuperar contraseña
 router.post('/login/recuperar-contrasena', authController.recuperarContrasena);

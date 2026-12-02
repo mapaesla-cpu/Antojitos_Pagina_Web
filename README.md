@@ -231,7 +231,7 @@ JWT_SECRET=tu_secreto_super_seguro_jwt
 ### Autenticación, Usuarios y Configuración (`/api/auth`)
 
 - `POST /login` — Inicio de sesión con rate limit. Retorna token JWT y rol.
-- `POST /login/registrarse` — Registro de nuevos usuarios (_Requiere Token_).
+- `POST /login/registrarse` — Registro público de nuevos usuarios (sin requerir token ni permisos de administrador).
 - `GET /usuario/sesion` — Obtiene el nombre y rol del usuario autenticado para el menú lateral (_Requiere Token_).
 - `GET /configuracion/consultar` — Consulta pública de los datos generales del negocio.
 - `PUT /configuracion/actualizar` — Actualización de datos comerciales del negocio (_Requiere Token + Rol Admin_).

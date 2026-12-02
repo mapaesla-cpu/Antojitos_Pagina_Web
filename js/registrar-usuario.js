@@ -2,7 +2,7 @@
  * @file registrar-usuario.js
  * @description Módulo para el registro de nuevos usuarios del sistema.
  *              Valida campos y longitud mínima de contraseña antes de enviar
- *              los datos a la API de autenticación con autorización de administrador.
+ *              los datos a la API de autenticación.
  */
 
 const btnRegistrarse = document.getElementById('btn-registrarse');
@@ -21,7 +21,7 @@ if (btnRegistrarse) {
         const confirmarContrasena = document.getElementById('registro-contrasena-confirmar').value;
         const rol = document.getElementById('registro-rol').value;
 
-        if (!nombre || !correo) {
+        if (!nombre || !correo || !rol) {
             return alert('Por favor completa todos los campos.');
         }
 
@@ -33,17 +33,10 @@ if (btnRegistrarse) {
             return alert('Las contraseñas no coinciden.');
         }
 
-        const token = localStorage.getItem("token");
-
         try {
-            const headers = { 'Content-Type': 'application/json' };
-            if (token) {
-                headers['Authorization'] = `Bearer ${token}`;
-            }
-
             const result = await fetch(`http://localhost:3000/api/auth/login/registrarse`, {
                 method: 'POST',
-                headers,
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ nombre, correo, contrasena, rol })
             });
 
@@ -53,7 +46,7 @@ if (btnRegistrarse) {
                 alert('¡Usuario creado exitosamente!');
                 window.location.href = 'login.html';
             } else {
-                alert(data.mensaje || 'Error al registrar usuario');
+                alert(data.error || data.mensaje || 'Error al registrar usuario');
             }
         } catch (error) {
             console.error('Error al registrar usuario:', error);
