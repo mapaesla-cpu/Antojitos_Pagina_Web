@@ -33,7 +33,7 @@ Bienvenido al repositorio oficial de **Antojitos**, una solución web integral d
 
 ### Panel Administrativo (Privado)
 
-- **Autenticación, Roles y Sesión en Sidebar:** Acceso seguro con JSON Web Tokens (JWT), contraseñas cifradas con `bcryptjs`, verificación automática de sesión activa y visualización del nombre de usuario y rol en el menú lateral de todos los módulos administrativos.
+- **Autenticación, Roles y Sesión en Sidebar:** Acceso seguro con JSON Web Tokens (JWT), contraseñas cifradas con `bcryptjs`, verificación automática de sesión activa, visualización del nombre de usuario y rol en el menú lateral, y control de permisos por rol (el **Administrador** puede crear, editar y eliminar en todos los módulos; los demás roles como **Trabajador** operan en modo **solo lectura** en insumos, configuración, productos y categorías).
 - **Dashboard Estadístico:** Métricas de ingresos del día, pedidos pendientes, total vendido y alertas de inventario crítico.
 - **Gestión de Menú y Categorías:** Operaciones CRUD completas para activar/desactivar y actualizar productos y categorías.
 - **Subida Segura de Imágenes:** Carga y validación estricta de tipos MIME y tamaño máximo para fotos de productos mediante Multer.
@@ -55,6 +55,7 @@ Bienvenido al repositorio oficial de **Antojitos**, una solución web integral d
 | **Mailing**           | `nodemailer`                                                         | Servicio de notificación de correos transaccionales y de contacto                            |
 | **Frontend**          | HTML5, CSS3 Nativo, Vanilla JavaScript (ES6+)                        | Interfaz reactiva, modular y sin dependencias pesadas                                        |
 | **Iconografía**       | [FontAwesome](https://fontawesome.com/)                              | Iconografía vectorial para acciones e interfaces                                             |
+| **Pruebas**           | [Jest](https://jestjs.io/)                                           | Suite de pruebas unitarias y de integración (`app.test.js`)                                  |
 
 ---
 
@@ -106,6 +107,7 @@ Antojitos_Pagina_Web/
 │   ├── productoDAO.js             # Acceso a datos SQL de productos y recetas
 │   └── usuarioDAO.js              # Acceso a datos SQL de usuarios
 ├── middlewares/
+│   ├── verificarAdmin.js          # Middleware de autorización por rol (solo Administrador)
 │   └── verificarToken.js          # Middleware de validación de JWT para rutas protegidas
 ├── models/
 │   ├── categoriaModel.js          # Modelo de dominio de categorías
@@ -130,6 +132,7 @@ Antojitos_Pagina_Web/
 │   └── productoRoutes.js
 ├── img/                        # Almacenamiento local de imágenes subidas
 ├── .env.example                # Plantilla de variables de entorno
+├── app.test.js                 # Suite completa de pruebas automatizadas (40 tests con Jest)
 ├── db.js                       # Pool de conexión a MySQL
 ├── package.json                # Dependencias y scripts
 └── server.js                   # Servidor central Express y middlewares globales
@@ -179,6 +182,12 @@ Antes de ejecutar el proyecto, asegúrate de tener instalado:
    ```
    El servidor estará disponible en: `http://localhost:3000`
 
+6. **Ejecutar las Pruebas Automatizadas:**
+   ```bash
+   npm test
+   ```
+   Ejecuta la suite de pruebas en [app.test.js](app.test.js) con Jest (40 pruebas que cubren autenticación, permisos de administrador, DAO, modelos y todos los módulos de la API).
+
 ---
 
 ## Variables de Entorno
@@ -209,6 +218,7 @@ JWT_SECRET=tu_secreto_super_seguro_jwt
 - **Helmet:** Configuración de cabeceras HTTP que protegen contra ataques de Cross-Site Scripting (XSS), Clickjacking y MIME sniffing.
 - **Rate Limiting:** Protección activa en `/api/auth/login` con limitación de solicitudes consecutivas para bloquear intentos de fuerza bruta.
 - **Control de Acceso Basado en Tokens (JWT):** Todas las rutas administrativas (dashboard, productos, insumos, categorías, pedidos, facturación y configuración) requieren cabecera `Authorization: Bearer <token>` validada por el middleware `verificarToken`.
+- **Autorización por Rol (`verificarAdmin`):** Las operaciones de creación, edición, activación/desactivación, eliminación y movimientos de inventario en los módulos de **insumos, configuración, productos y categorías** están restringidas al rol `Administrador` (devolviendo `403 Forbidden` para otros roles). En el frontend, los usuarios no administradores ven dichos módulos en modo **solo lectura** (formularios ocultos/deshabilitados y sin botones de acción).
 - **Protección de Sesión en Frontend:** Verificación automática del token al cargar cualquier módulo del panel administrativo; si el token no existe o ha expirado, se limpia la sesión y redirige a `login.html`.
 - **Cifrado de Contraseñas:** Algoritmo `bcryptjs` con salting para almacenamiento seguro de credenciales.
 - **Validación en Multer:** Restricción estricta de extensiones permitidas (`.jpg`, `.jpeg`, `.png`, `.webp`) y límite de 5MB por archivo para prevenir inyección de ejecutables.
@@ -224,7 +234,7 @@ JWT_SECRET=tu_secreto_super_seguro_jwt
 - `POST /login/registrarse` — Registro de nuevos usuarios (_Requiere Token_).
 - `GET /usuario/sesion` — Obtiene el nombre y rol del usuario autenticado para el menú lateral (_Requiere Token_).
 - `GET /configuracion/consultar` — Consulta pública de los datos generales del negocio.
-- `PUT /configuracion/actualizar` — Actualización de datos comerciales del negocio (_Requiere Token_).
+- `PUT /configuracion/actualizar` — Actualización de datos comerciales del negocio (_Requiere Token + Rol Admin_).
 - `PUT /configuracion/password` — Actualización de contraseña del usuario autenticado (_Requiere Token_).
 
 ### Dashboard (`/api/auth`)
@@ -236,16 +246,16 @@ JWT_SECRET=tu_secreto_super_seguro_jwt
 
 - `GET /consultarMenu` — Listado público de productos disponibles clasificados por categoría.
 - `GET /consultarProducto` — Listado completo de productos para el panel administrativo (_Requiere Token_).
-- `POST /agregarProducto` — Creación de producto con carga de imagen (_Requiere Token_).
-- `PUT /actualizarProducto/:id` — Edición de producto (_Requiere Token_).
-- `PUT /producto/disponible/:id` — Cambio de estado disponible/no disponible (_Requiere Token_).
+- `POST /agregarProducto` — Creación de producto con carga de imagen (_Requiere Token + Rol Admin_).
+- `PUT /actualizarProducto/:id` — Edición de producto (_Requiere Token + Rol Admin_).
+- `PUT /producto/disponible/:id` — Cambio de estado disponible/no disponible (_Requiere Token + Rol Admin_).
 - `GET /producto-insumos/:id` — Consulta de insumos (receta) asociados a un producto (_Requiere Token_).
-- `POST /producto-insumos/agregar` — Vincular insumo a la receta de un producto (_Requiere Token_).
-- `DELETE /producto-insumos/eliminar` — Desvincular insumo de un producto (_Requiere Token_).
+- `POST /producto-insumos/agregar` — Vincular insumo a la receta de un producto (_Requiere Token + Rol Admin_).
+- `DELETE /producto-insumos/eliminar` — Desvincular insumo de un producto (_Requiere Token + Rol Admin_).
 - `GET /consultarCategoria` — Listado de categorías para administración (_Requiere Token_).
-- `POST /agregarCategoria` — Creación de nueva categoría (_Requiere Token_).
-- `PUT /actualizarCategoria/:id` — Edición de categoría (_Requiere Token_).
-- `PUT /categorias/desactivar/:id` — Activar o desactivar categoría (_Requiere Token_).
+- `POST /agregarCategoria` — Creación de nueva categoría (_Requiere Token + Rol Admin_).
+- `PUT /actualizarCategoria/:id` — Edición de categoría (_Requiere Token + Rol Admin_).
+- `PUT /categorias/desactivar/:id` — Activar o desactivar categoría (_Requiere Token + Rol Admin_).
 
 ### Pedidos, Clientes y Facturación (`/api/auth`)
 
@@ -262,11 +272,11 @@ JWT_SECRET=tu_secreto_super_seguro_jwt
 ### Inventario e Insumos (`/api/auth`)
 
 - `GET /consultar` — Listado de insumos de bodega (_Requiere Token_).
-- `POST /agregar` — Registro de nuevo insumo (_Requiere Token_).
-- `PUT /actualizar/:id_insumo` — Actualización de datos de un insumo (_Requiere Token_).
-- `DELETE /eliminar/:id_insumo` — Eliminación de un insumo (_Requiere Token_).
-- `POST /insumos/entrada` — Registro de entrada de inventario (_Requiere Token_).
-- `POST /insumos/salida` — Registro de salida de inventario (_Requiere Token_).
+- `POST /agregar` — Registro de nuevo insumo (_Requiere Token + Rol Admin_).
+- `PUT /actualizar/:id_insumo` — Actualización de datos de un insumo (_Requiere Token + Rol Admin_).
+- `DELETE /eliminar/:id_insumo` — Eliminación de un insumo (_Requiere Token + Rol Admin_).
+- `POST /insumos/entrada` — Registro de entrada de inventario (_Requiere Token + Rol Admin_).
+- `POST /insumos/salida` — Registro de salida de inventario (_Requiere Token + Rol Admin_).
 - `POST /inventario/descontar` — Descuento automático de insumos al confirmar un pedido en línea.
 - `GET /insumos/alertas` — Insumos por debajo del stock mínimo (_Requiere Token_).
 

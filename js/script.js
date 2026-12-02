@@ -102,6 +102,15 @@ document.addEventListener("DOMContentLoaded", () => {
  * ══════════════════════════════════════════════════════════════════════════ */
 
 /**
+ * Indica si el usuario en sesión tiene rol de Administrador.
+ * @returns {boolean}
+ */
+function esAdministrador() {
+    const rol = (localStorage.getItem("rol") || "").trim().toLowerCase();
+    return rol === "administrador" || rol === "admin";
+}
+
+/**
  * Verifica que exista un token JWT válido y carga el nombre y rol del usuario
  * en los elementos #usuario-sesion y #rol-usuario-sesion del sidebar.
  * Si no hay token o es inválido, redirige al login.
@@ -141,6 +150,8 @@ async function cargarUsuarioSesion() {
         if (data.nombre && data.rol) {
             spanUsuario.textContent = data.nombre;
             spanRol.textContent = data.rol;
+            localStorage.setItem("rol", data.rol);
+            document.dispatchEvent(new CustomEvent("sesionCargada", { detail: data }));
         }
     } catch (error) {
         console.error("Error al cargar datos de sesión:", error);

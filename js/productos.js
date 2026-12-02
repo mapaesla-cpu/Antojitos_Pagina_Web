@@ -92,7 +92,22 @@ function mostrarProductos(productos) {
     if (!tabla) return;
     tabla.innerHTML = "";
 
+    const esAdmin = typeof esAdministrador === "function"
+        ? esAdministrador()
+        : ["administrador", "admin"].includes((localStorage.getItem("rol") || "").trim().toLowerCase());
+
     productos.forEach(item => {
+        const accionesHtml = esAdmin
+            ? `<button class="btn-editar-producto" onclick="abrirModalEditar(${item.id_producto})">
+                        <i class="fa-solid fa-edit"></i> Editar
+                    </button> 
+                    <button class="${item.disponible == 1 ? 'btn-eliminar' : 'btn-editar-producto'}"
+                        onclick="toggleActivo(${item.id_producto}, ${item.disponible})">
+                        <i class="fa-solid fa-${item.disponible == 1 ? 'ban' : 'check'}"></i>
+                        ${item.disponible == 1 ? 'Desactivar' : 'Activar'}
+                    </button>`
+            : `<span class="solo-lectura">Solo lectura</span>`;
+
         tabla.innerHTML += `
             <tr>
                 <td>${item.id_producto}</td>
@@ -102,20 +117,31 @@ function mostrarProductos(productos) {
                 <td>$${Number(item.precio).toLocaleString()}</td>
                 <td><img src="http://localhost:3000/img/${item.imagen}" width="50px" alt="${item.nombre}"></td>
                 <td>${item.disponible == 1 ? 'Sí' : 'No'}</td>
-                <td>
-                    <button class="btn-editar-producto" onclick="abrirModalEditar(${item.id_producto})">
-                        <i class="fa-solid fa-edit"></i> Editar
-                    </button> 
-                    <button class="${item.disponible == 1 ? 'btn-eliminar' : 'btn-editar-producto'}"
-                        onclick="toggleActivo(${item.id_producto}, ${item.disponible})">
-                        <i class="fa-solid fa-${item.disponible == 1 ? 'ban' : 'check'}"></i>
-                        ${item.disponible == 1 ? 'Desactivar' : 'Activar'}
-                    </button>
-                </td>
+                <td>${accionesHtml}</td>
             </tr>           
         `;
     });
 }
+
+/**
+ * Aplica restricciones de visualización en el módulo de productos según el rol.
+ */
+function aplicarPermisosProductos() {
+    const esAdmin = typeof esAdministrador === "function"
+        ? esAdministrador()
+        : ["administrador", "admin"].includes((localStorage.getItem("rol") || "").trim().toLowerCase());
+
+    const seccionRegistro = document.querySelector(".ingreso-productos");
+    if (seccionRegistro) {
+        seccionRegistro.style.display = esAdmin ? "" : "none";
+    }
+    if (todosLosProductos.length > 0) {
+        mostrarProductos(todosLosProductos);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", aplicarPermisosProductos);
+document.addEventListener("sesionCargada", aplicarPermisosProductos);
 
 /**
  * Filtra los productos según el término de búsqueda ingresado.

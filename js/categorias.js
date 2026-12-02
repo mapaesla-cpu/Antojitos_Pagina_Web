@@ -95,27 +95,53 @@ function mostrarCategorias(categorias) {
     if (!tabla) return;
     tabla.innerHTML = "";
 
+    const esAdmin = typeof esAdministrador === "function"
+        ? esAdministrador()
+        : ["administrador", "admin"].includes((localStorage.getItem("rol") || "").trim().toLowerCase());
+
     categorias.forEach(item => {
-        tabla.innerHTML += `
-            <tr>
-                <td>${item.id_categoria}</td>
-                <td>${item.nombre}</td>
-                <td>${item.descripcion || ''}</td>
-                <td>${item.estado}</td>
-                <td>
-                    <button class="btn-editar-categoria" onclick="abrirModalEditarC(${item.id_categoria})">
+        const accionesHtml = esAdmin
+            ? `<button class="btn-editar-categoria" onclick="abrirModalEditarC(${item.id_categoria})">
                         <i class="fa-solid fa-pen-to-square"></i> Editar
                     </button> 
                     <button class="${item.estado === 'activa' ? 'btn-eliminar' : 'btn-editar-categoria'}"
                         onclick="toggleActivo(${item.id_categoria}, '${item.estado}')">
                         <i class="fa-solid fa-${item.estado === 'activa' ? 'ban' : 'check'}"></i>
                         ${item.estado === 'activa' ? 'Desactivar' : 'Activar'}
-                    </button>
-                </td>
+                    </button>`
+            : `<span class="solo-lectura">Solo lectura</span>`;
+
+        tabla.innerHTML += `
+            <tr>
+                <td>${item.id_categoria}</td>
+                <td>${item.nombre}</td>
+                <td>${item.descripcion || ''}</td>
+                <td>${item.estado}</td>
+                <td>${accionesHtml}</td>
             </tr>           
         `;
     });
 }
+
+/**
+ * Aplica restricciones de visualización en el módulo de categorías según el rol.
+ */
+function aplicarPermisosCategorias() {
+    const esAdmin = typeof esAdministrador === "function"
+        ? esAdministrador()
+        : ["administrador", "admin"].includes((localStorage.getItem("rol") || "").trim().toLowerCase());
+
+    const seccionRegistro = document.querySelector(".ingreso-categorias");
+    if (seccionRegistro) {
+        seccionRegistro.style.display = esAdmin ? "" : "none";
+    }
+    if (todasLasCategorias.length > 0) {
+        mostrarCategorias(todasLasCategorias);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", aplicarPermisosCategorias);
+document.addEventListener("sesionCargada", aplicarPermisosCategorias);
 
 /**
  * Filtra las categorías según el texto introducido en la barra de búsqueda.

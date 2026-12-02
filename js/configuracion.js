@@ -128,7 +128,40 @@ async function cerrarSesion() {
     window.location.href = "login.html";
 }
 
+/**
+ * Aplica restricciones de solo lectura en "Datos del negocio" si el usuario no es Administrador.
+ */
+function aplicarPermisosConfig() {
+    const esAdmin = typeof esAdministrador === "function"
+        ? esAdministrador()
+        : ["administrador", "admin"].includes((localStorage.getItem("rol") || "").trim().toLowerCase());
+
+    const campos = [
+        "config-nombre",
+        "config-nit",
+        "config-telefono",
+        "config-direccion",
+        "config-apertura",
+        "config-cierre",
+        "config-dias"
+    ];
+
+    campos.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !esAdmin;
+    });
+
+    const btnGuardar = document.querySelector('button[onclick="guardarConfig()"]');
+    if (btnGuardar) {
+        btnGuardar.style.display = esAdmin ? "" : "none";
+    }
+}
+
 /* ══════════════════════════════════════════════════════════════════════════
  *  INICIALIZACIÓN
  * ══════════════════════════════════════════════════════════════════════════ */
-document.addEventListener("DOMContentLoaded", cargarConfig);
+document.addEventListener("DOMContentLoaded", () => {
+    cargarConfig();
+    aplicarPermisosConfig();
+});
+document.addEventListener("sesionCargada", aplicarPermisosConfig);

@@ -89,17 +89,13 @@ function mostrarInsumos(insumos) {
     if (!tabla) return;
     tabla.innerHTML = "";
 
+    const esAdmin = typeof esAdministrador === "function"
+        ? esAdministrador()
+        : ["administrador", "admin"].includes((localStorage.getItem("rol") || "").trim().toLowerCase());
+
     insumos.forEach(item => {
-        tabla.innerHTML += `
-            <tr>
-                <td>${item.id_insumo}</td>
-                <td>${item.nombre}</td>
-                <td>${item.unidad_medida}</td>
-                <td>${item.cantidad_disponible}</td>
-                <td>${item.stock_minimo}</td>
-                <td>${new Date(item.fecha_actualizacion).toLocaleDateString()}</td>
-                <td>
-                <div class="acciones">
+        const accionesHtml = esAdmin
+            ? `<div class="acciones">
                     <button class="btn-entrada" onclick="abrirEntrada(${item.id_insumo})">
                         <i class="fa-solid fa-arrow-right-to-bracket"></i> Entrada
                     </button>
@@ -112,12 +108,42 @@ function mostrarInsumos(insumos) {
                     <button class="btn-eliminar" onclick="eliminar(${item.id_insumo})">
                         <i class="fa-solid fa-trash"></i> Eliminar
                     </button>       
-                </div>  
-                </td>
+                </div>`
+            : `<span class="solo-lectura">Solo lectura</span>`;
+
+        tabla.innerHTML += `
+            <tr>
+                <td>${item.id_insumo}</td>
+                <td>${item.nombre}</td>
+                <td>${item.unidad_medida}</td>
+                <td>${item.cantidad_disponible}</td>
+                <td>${item.stock_minimo}</td>
+                <td>${new Date(item.fecha_actualizacion).toLocaleDateString()}</td>
+                <td>${accionesHtml}</td>
             </tr>           
         `;
     });
 }
+
+/**
+ * Aplica restricciones de visualización en el módulo de insumos según el rol.
+ */
+function aplicarPermisosInsumos() {
+    const esAdmin = typeof esAdministrador === "function"
+        ? esAdministrador()
+        : ["administrador", "admin"].includes((localStorage.getItem("rol") || "").trim().toLowerCase());
+
+    const seccionRegistro = document.querySelector(".ingreso-insumos");
+    if (seccionRegistro) {
+        seccionRegistro.style.display = esAdmin ? "" : "none";
+    }
+    if (todosLosInsumos.length > 0) {
+        mostrarInsumos(todosLosInsumos);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", aplicarPermisosInsumos);
+document.addEventListener("sesionCargada", aplicarPermisosInsumos);
 
 /**
  * Filtra los insumos por texto de búsqueda (ID o nombre).
