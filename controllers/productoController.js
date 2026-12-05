@@ -74,7 +74,9 @@ const consultarMenu = async (req, res) => {
  */
 const actualizar = async (req, res) => {
     const { id_producto } = req.params;
-    const { id_categoria, nombre, descripcion, precio, imagen, disponible } = req.body;
+    const { id_categoria, nombre, descripcion, precio, disponible } = req.body;
+    // Si se subió una nueva imagen por Multer se usa req.file.filename; si no, se conserva la actual
+    const imagen = req.file ? req.file.filename : req.body.imagen;
     try {
         await productoModel.actualizar(id_producto, id_categoria, nombre, descripcion, precio, imagen, disponible);
         res.json({ mensaje: 'Producto actualizado correctamente' });

@@ -21,8 +21,8 @@ router.get('/consultarProducto', verificarToken, productoController.consultar);
 // GET /api/auth/consultarMenu → Consultar productos disponibles (menú público)
 router.get('/consultarMenu', productoController.consultarMenu);
 
-// PUT /api/auth/actualizarProducto/:id_producto → Actualizar producto por ID (solo Admin)
-router.put('/actualizarProducto/:id_producto', verificarToken, verificarAdmin, productoController.actualizar);
+// PUT /api/auth/actualizarProducto/:id_producto → Actualizar producto por ID (solo Admin, con soporte para nueva imagen)
+router.put('/actualizarProducto/:id_producto', verificarToken, verificarAdmin, upload.single('imagen'), productoController.actualizar);
 
 // PUT /api/auth/producto/disponible/:id_producto → Cambiar disponibilidad del producto (solo Admin)
 router.put('/producto/disponible/:id_producto', verificarToken, verificarAdmin, productoController.cambiarDisponibilidad);

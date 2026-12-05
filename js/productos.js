@@ -23,7 +23,10 @@ formularioP.addEventListener("submit", async (e) => {
     formData.append("nombre", document.getElementById("nombre").value);
     formData.append("descripcion", document.getElementById("descripcion").value);
     formData.append("precio", document.getElementById("precio").value);
-    formData.append("imagen", document.getElementById("imagen").files[0]);
+    const archivoImagen = document.getElementById("imagen").files[0];
+    if (archivoImagen) {
+        formData.append("imagen", archivoImagen);
+    }
     formData.append("disponible", document.getElementById("disponible").value);
 
     const token = localStorage.getItem("token");
@@ -226,25 +229,35 @@ async function guardarActualizacionP() {
     const nombre = document.getElementById("modal-nombre-producto").value;
     const descripcion = document.getElementById("modal-descripcion-producto").value;
     const precio = document.getElementById("modal-precio-producto").value;
-    const imagen = document.getElementById("modal-imagen-actual-producto").src.split("/").pop();
+    const imagenActual = document.getElementById("modal-imagen-actual-producto").src.split("/").pop();
+    const imagenNueva = document.getElementById("modal-imagen-nueva-producto")?.files[0];
     const disponible = document.getElementById("modal-disponible-producto").value;
+
+    const formData = new FormData();
+    formData.append("id_categoria", id_categoria);
+    formData.append("nombre", nombre);
+    formData.append("descripcion", descripcion);
+    formData.append("precio", precio);
+    formData.append("disponible", disponible);
+    formData.append("imagen", imagenNueva || imagenActual);
 
     const token = localStorage.getItem("token");
 
     try {
         const res = await fetch(`http://localhost:3000/api/auth/actualizarProducto/${id_producto}`, {
             method: "PUT",
-            headers: { 
-                "Content-Type": "application/json",
+            headers: {
                 "Authorization": `Bearer ${token}`
             },
-            body: JSON.stringify({ id_categoria, nombre, descripcion, precio, imagen, disponible })
+            body: formData
         });
 
         const data = await res.json();
 
         if (res.ok) {
             alert(data.mensaje || "Producto actualizado con éxito");
+            const inputNueva = document.getElementById("modal-imagen-nueva-producto");
+            if (inputNueva) inputNueva.value = "";
             cerrarModalP();
             cargarDatosP();
         } else {

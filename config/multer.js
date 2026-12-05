@@ -7,6 +7,12 @@
 
 const multer = require('multer');
 const path = require('path');
+const fs = require('fs');
+
+const DESTINO_IMAGENES = path.join(__dirname, '../public/img');
+if (!fs.existsSync(DESTINO_IMAGENES)) {
+    fs.mkdirSync(DESTINO_IMAGENES, { recursive: true });
+}
 
 /**
  * Tipos MIME permitidos para la subida de imágenes.
@@ -43,8 +49,10 @@ const storage = multer.diskStorage({
      * @param {Function} cb - Callback para indicar la ruta de destino.
      */
     destination: (req, file, cb) => {
-        // Ruta relativa para que funcione en cualquier máquina
-        cb(null, path.join(__dirname, '../public/img'));
+        if (!fs.existsSync(DESTINO_IMAGENES)) {
+            fs.mkdirSync(DESTINO_IMAGENES, { recursive: true });
+        }
+        cb(null, DESTINO_IMAGENES);
     },
 
     /**
