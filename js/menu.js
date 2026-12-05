@@ -24,7 +24,7 @@ let carrito = [];
  */
 async function cargarMenu() {
     try {
-        const res = await fetch("http://localhost:3000/api/auth/consultarMenu", {
+        const res = await fetch(`${API_URL}/api/auth/consultarMenu`, {
             method: "GET"
         });
         const data = await res.json();
@@ -52,7 +52,7 @@ async function cargarMenu() {
             categorias[categoria].forEach(item => {
                 cards += `
                     <div class="producto-card">
-                        <img src="http://localhost:3000/img/${item.imagen}" alt="${item.nombre}">
+                        <img src="${API_URL}/img/${item.imagen}" alt="${item.nombre}">
                         <h2>${item.nombre}</h2>
                         <h3>$${Number(item.precio).toLocaleString("es-CO", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</h3>
                         <p>${item.descripcion || ''}</p>
@@ -172,7 +172,7 @@ function actualizarCarrito() {
         total += item.precio * item.cantidad;
         itemsDiv.innerHTML += `
             <div class="carrito-items">
-                <img src="http://localhost:3000/img/${item.imagen}" width="50px" alt="${item.nombre}">
+                <img src="${API_URL}/img/${item.imagen}" width="50px" alt="${item.nombre}">
                 <div style="flex: 1;">
                     <p style="margin:0; font-weight:bold;">${item.nombre}</p>
                     <p style="margin:0; color:#ff6b6b;">$${Number(item.precio).toLocaleString("es-CO", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
@@ -279,7 +279,7 @@ async function enviarPedido() {
 
     try {
         // 1. Registrar o actualizar cliente
-        const resCliente = await fetch("http://localhost:3000/api/auth/clientes/agregar", {
+        const resCliente = await fetch(`${API_URL}/api/auth/clientes/agregar`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ nombre, telefono, direccion, correo })
@@ -288,7 +288,7 @@ async function enviarPedido() {
         const id_cliente = dataCliente.id_cliente;
 
         // 2. Registrar pedido
-        const resPedido = await fetch("http://localhost:3000/api/auth/pedidos/agregar", {
+        const resPedido = await fetch(`${API_URL}/api/auth/pedidos/agregar`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ id_cliente, tipo_entrega, metodo_pago: "efectivo", total, notas })
@@ -298,7 +298,7 @@ async function enviarPedido() {
 
         // 3. Registrar detalle por cada producto del carrito
         for (const item of carrito) {
-            await fetch("http://localhost:3000/api/auth/detalle/agregar", {
+            await fetch(`${API_URL}/api/auth/detalle/agregar`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -312,7 +312,7 @@ async function enviarPedido() {
         }
 
         // 4. Descontar insumos automáticamente del inventario
-        await fetch("http://localhost:3000/api/auth/inventario/descontar", {
+        await fetch(`${API_URL}/api/auth/inventario/descontar`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ id_pedido })

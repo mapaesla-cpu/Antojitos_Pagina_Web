@@ -10,7 +10,7 @@
  */
 async function cargarPopularesMenu() {
     try {
-        const res = await fetch("http://localhost:3000/api/auth/dashboard/estadisticasmenu");
+        const res = await fetch(`${API_URL}/api/auth/dashboard/estadisticasmenu`);
         const data = await res.json();
 
         const contenedor = document.getElementById("populares-inicio");
@@ -22,7 +22,7 @@ async function cargarPopularesMenu() {
             data.productosmenu.forEach(item => {
                 contenedor.innerHTML += `
                     <div class="producto-card">
-                        <img src="http://localhost:3000/img/${item.imagen}" alt="${item.nombre}">
+                        <img src="${API_URL}/img/${item.imagen}" alt="${item.nombre}">
                         <h2>${item.nombre}</h2>
                         <h3>$${Number(item.precio).toLocaleString("es-CO", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</h3>
                         <p>${item.descripcion || ''}</p>

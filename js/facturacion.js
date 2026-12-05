@@ -22,7 +22,7 @@ async function cargarFacturas() {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch("http://localhost:3000/api/auth/facturas/consultar", {
+        const res = await fetch(`${API_URL}/api/auth/facturas/consultar`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }
@@ -86,7 +86,7 @@ async function verFactura(id) {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch(`http://localhost:3000/api/auth/facturas/ver/${id}`, {
+        const res = await fetch(`${API_URL}/api/auth/facturas/ver/${id}`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }

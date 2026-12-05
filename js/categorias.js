@@ -28,7 +28,7 @@ if (formularioC) {
         const token = localStorage.getItem("token");
 
         try {
-            const respuesta = await fetch("http://localhost:3000/api/auth/agregarCategoria", {
+            const respuesta = await fetch(`${API_URL}/api/auth/agregarCategoria`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -72,7 +72,7 @@ let todasLasCategorias = [];
 async function cargarDatosC() {
     const token = localStorage.getItem("token");
     try {
-        const res = await fetch("http://localhost:3000/api/auth/consultarCategoria", {
+        const res = await fetch(`${API_URL}/api/auth/consultarCategoria`, {
             method: "GET",
             headers: {
                 "Authorization": `Bearer ${token}`
@@ -196,7 +196,7 @@ async function guardarActualizacionC() {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch(`http://localhost:3000/api/auth/actualizarCategoria/${id_categoria}`, {
+        const res = await fetch(`${API_URL}/api/auth/actualizarCategoria/${id_categoria}`, {
             method: "PUT",
             headers: { 
                 "Content-Type": "application/json",
@@ -230,7 +230,7 @@ async function toggleActivo(id_categoria, estadoActual) {
 
     if (confirm(`¿Deseas cambiar el estado de la categoría a "${nuevoEstado}"?`)) {
         try {
-            const response = await fetch(`http://localhost:3000/api/auth/categorias/desactivar/${id_categoria}`, {
+            const response = await fetch(`${API_URL}/api/auth/categorias/desactivar/${id_categoria}`, {
                 method: "PUT",
                 headers: { 
                     "Content-Type": "application/json",

@@ -23,7 +23,7 @@ async function cargarPedidos() {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch("http://localhost:3000/api/auth/pedidos/consultar", {
+        const res = await fetch(`${API_URL}/api/auth/pedidos/consultar`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }
@@ -98,7 +98,7 @@ async function cambiarEstado(id_pedido, estado) {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch(`http://localhost:3000/api/auth/pedidos/estado/${id_pedido}`, {
+        const res = await fetch(`${API_URL}/api/auth/pedidos/estado/${id_pedido}`, {
             method: "PUT",
             headers: { 
                 "Content-Type": "application/json",
@@ -125,7 +125,7 @@ async function verDetalle(id_pedido) {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch(`http://localhost:3000/api/auth/pedidos/detalle/${id_pedido}`, {
+        const res = await fetch(`${API_URL}/api/auth/pedidos/detalle/${id_pedido}`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }

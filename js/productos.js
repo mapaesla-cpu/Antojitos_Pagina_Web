@@ -32,7 +32,7 @@ formularioP.addEventListener("submit", async (e) => {
     const token = localStorage.getItem("token");
 
     try {
-        const respuesta = await fetch("http://localhost:3000/api/auth/agregarProducto", {
+        const respuesta = await fetch(`${API_URL}/api/auth/agregarProducto`, {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${token}`
@@ -72,7 +72,7 @@ let todosLosProductos = [];
 async function cargarDatosP() {
     const token = localStorage.getItem("token");
     try {
-        const res = await fetch("http://localhost:3000/api/auth/consultarProducto", {
+        const res = await fetch(`${API_URL}/api/auth/consultarProducto`, {
             method: "GET",
             headers: {
                 "Authorization": `Bearer ${token}`
@@ -118,7 +118,7 @@ function mostrarProductos(productos) {
                 <td>${item.nombre}</td>
                 <td>${item.descripcion || ''}</td>
                 <td>$${Number(item.precio).toLocaleString()}</td>
-                <td><img src="http://localhost:3000/img/${item.imagen}" width="50px" alt="${item.nombre}"></td>
+                <td><img src="${API_URL}/img/${item.imagen}" width="50px" alt="${item.nombre}"></td>
                 <td>${item.disponible == 1 ? 'Sí' : 'No'}</td>
                 <td>${accionesHtml}</td>
             </tr>           
@@ -176,7 +176,7 @@ function abrirModalEditar(id_producto) {
     document.getElementById("modal-nombre-producto").value = prod.nombre;
     document.getElementById("modal-descripcion-producto").value = prod.descripcion || '';
     document.getElementById("modal-precio-producto").value = prod.precio;
-    document.getElementById("modal-imagen-actual-producto").src = `http://localhost:3000/img/${prod.imagen}`;
+    document.getElementById("modal-imagen-actual-producto").src = `${API_URL}/img/${prod.imagen}`;
     document.getElementById("modal-disponible-producto").value = prod.disponible;
 
     cargarInsumosModal();
@@ -192,7 +192,7 @@ function abrirModalEditar(id_producto) {
 async function cargarCategoriasModal(idSeleccionado) {
     const token = localStorage.getItem("token");
     try {
-        const res = await fetch("http://localhost:3000/api/auth/consultarCategoria", {
+        const res = await fetch(`${API_URL}/api/auth/consultarCategoria`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }
@@ -244,7 +244,7 @@ async function guardarActualizacionP() {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch(`http://localhost:3000/api/auth/actualizarProducto/${id_producto}`, {
+        const res = await fetch(`${API_URL}/api/auth/actualizarProducto/${id_producto}`, {
             method: "PUT",
             headers: {
                 "Authorization": `Bearer ${token}`
@@ -280,7 +280,7 @@ async function toggleActivo(id_producto, estadoActual) {
     if (confirm(`¿Estás seguro de que deseas ${accion} este producto?`)) {
         const token = localStorage.getItem("token");
         try {
-            const res = await fetch(`http://localhost:3000/api/auth/producto/disponible/${id_producto}`, {
+            const res = await fetch(`${API_URL}/api/auth/producto/disponible/${id_producto}`, {
                 method: "PUT",
                 headers: { 
                     "Content-Type": "application/json",
@@ -307,7 +307,7 @@ async function toggleActivo(id_producto, estadoActual) {
 async function cargarCategorias() {
     const token = localStorage.getItem("token");
     try {
-        const res = await fetch("http://localhost:3000/api/auth/consultarCategoria", {
+        const res = await fetch(`${API_URL}/api/auth/consultarCategoria`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }
@@ -335,7 +335,7 @@ async function cargarCategorias() {
 async function cargarInsumosModal() {
     const token = localStorage.getItem("token");
     try {
-        const res = await fetch("http://localhost:3000/api/auth/consultar", {
+        const res = await fetch(`${API_URL}/api/auth/consultar`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }
@@ -360,7 +360,7 @@ async function cargarInsumosModal() {
 async function cargarInsumosProducto(id_producto) {
     const token = localStorage.getItem("token");
     try {
-        const res = await fetch(`http://localhost:3000/api/auth/producto-insumos/${id_producto}`, {
+        const res = await fetch(`${API_URL}/api/auth/producto-insumos/${id_producto}`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }
@@ -402,7 +402,7 @@ async function agregarInsumoProducto() {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch("http://localhost:3000/api/auth/producto-insumos/agregar", {
+        const res = await fetch(`${API_URL}/api/auth/producto-insumos/agregar`, {
             method: "POST",
             headers: { 
                 "Content-Type": "application/json",
@@ -431,7 +431,7 @@ async function eliminarInsumoProducto(id_producto, id_insumo) {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch(`http://localhost:3000/api/auth/producto-insumos/eliminar`, {
+        const res = await fetch(`${API_URL}/api/auth/producto-insumos/eliminar`, {
             method: "DELETE",
             headers: { 
                 "Content-Type": "application/json",

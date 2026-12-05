@@ -34,7 +34,7 @@ if (btnRegistrarse) {
         }
 
         try {
-            const result = await fetch(`http://localhost:3000/api/auth/login/registrarse`, {
+            const result = await fetch(`${API_URL}/api/auth/login/registrarse`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ nombre, correo, contrasena, rol })

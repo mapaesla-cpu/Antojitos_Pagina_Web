@@ -26,7 +26,7 @@ if (formularioContacto) {
         }
 
         try {
-            const res = await fetch('http://localhost:3000/api/auth/contacto/enviar', {
+            const res = await fetch(`${API_URL}/api/auth/contacto/enviar`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

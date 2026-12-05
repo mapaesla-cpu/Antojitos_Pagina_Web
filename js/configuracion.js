@@ -14,7 +14,7 @@
  */
 async function cargarConfig() {
     try {
-        const res = await fetch("http://localhost:3000/api/auth/configuracion/consultar");
+        const res = await fetch(`${API_URL}/api/auth/configuracion/consultar`);
         const data = await res.json();
 
         if (data) {
@@ -46,7 +46,7 @@ async function guardarConfig() {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch("http://localhost:3000/api/auth/configuracion/actualizar", {
+        const res = await fetch(`${API_URL}/api/auth/configuracion/actualizar`, {
             method: "PUT",
             headers: { 
                 "Content-Type": "application/json",
@@ -94,7 +94,7 @@ async function cambiarPassword() {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch("http://localhost:3000/api/auth/configuracion/password", {
+        const res = await fetch(`${API_URL}/api/auth/configuracion/password`, {
             method: "PUT",
             headers: { 
                 "Content-Type": "application/json",

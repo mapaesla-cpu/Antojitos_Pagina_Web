@@ -16,7 +16,7 @@ async function cargarDashboard() {
     const token = localStorage.getItem("token");
 
     try {
-        const res = await fetch("http://localhost:3000/api/auth/dashboard/estadisticas", {
+        const res = await fetch(`${API_URL}/api/auth/dashboard/estadisticas`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }
@@ -62,7 +62,7 @@ async function cargarAlertasStock() {
     const token = localStorage.getItem("token");
 
     try {
-        const response = await fetch("http://localhost:3000/api/auth/insumos/alertas", {
+        const response = await fetch(`${API_URL}/api/auth/insumos/alertas`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }

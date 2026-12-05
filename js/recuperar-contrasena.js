@@ -24,7 +24,7 @@ if (btnEnviarCodigo) {
         btnEnviarCodigo.textContent = 'Enviando...';
 
         try {
-            const res = await fetch('http://localhost:3000/api/auth/login/recuperar-contrasena', {
+            const res = await fetch(`${API_URL}/api/auth/login/recuperar-contrasena`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ correo })
@@ -78,7 +78,7 @@ if (btnRestablecer) {
         btnRestablecer.disabled = true;
 
         try {
-            const res = await fetch('http://localhost:3000/api/auth/login/restablecer-contrasena', {
+            const res = await fetch(`${API_URL}/api/auth/login/restablecer-contrasena`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ correo, codigo, nuevaContrasena })

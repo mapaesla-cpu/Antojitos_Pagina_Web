@@ -29,7 +29,7 @@ async function buscarPedidoClientSide() {
     }
 
     try {
-        const res = await fetch(`http://localhost:3000/api/auth/pedidos/consultar/${id_pedido}`);
+        const res = await fetch(`${API_URL}/api/auth/pedidos/consultar/${id_pedido}`);
 
         if (!res.ok) {
             alert(`No se encontró ningún pedido con el número #${id_pedido}`);

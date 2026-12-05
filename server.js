@@ -21,21 +21,8 @@ require('./db');
 
 // ── Middlewares globales ───────────────────────────────────────────────────
 
-/** Permite peticiones desde el frontend (XAMPP, Live Server, etc.) */
-app.use(cors({
-    origin: [
-        'http://localhost',
-        'http://127.0.0.1',
-        'http://localhost:80',
-        'http://127.0.0.1:80',
-        'http://localhost:5500',
-        'http://127.0.0.1:5500',
-        'http://localhost:5501',
-        'http://127.0.0.1:5501'
-    ],
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization']
-}));
+/** Permite peticiones CORS desde cualquier origen (Netlify en producción y localhost en desarrollo) */
+app.use(cors());
 
 /** Parsea el cuerpo de las peticiones en formato JSON */
 app.use(express.json());

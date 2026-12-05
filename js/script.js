@@ -40,7 +40,7 @@ if (hamburguesa && menu) {
  */
 async function cargarFooter() {
     try {
-        const res = await fetch("http://localhost:3000/api/auth/configuracion/consultar");
+        const res = await fetch(`${API_URL}/api/auth/configuracion/consultar`);
         const data = await res.json();
 
         if (data) {
@@ -152,7 +152,7 @@ async function cargarUsuarioSesion() {
     }
 
     try {
-        const res = await fetch("http://localhost:3000/api/auth/usuario/sesion", {
+        const res = await fetch(`${API_URL}/api/auth/usuario/sesion`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }

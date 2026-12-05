@@ -27,7 +27,7 @@ formulario.addEventListener("submit", async (e) => {
     };
     const token = localStorage.getItem("token");
 
-    const respuesta = await fetch("http://localhost:3000/api/auth/agregar", {
+    const respuesta = await fetch(`${API_URL}/api/auth/agregar`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -65,7 +65,7 @@ let todosLosInsumos = [];
 async function cargarDatos() {
     const token = localStorage.getItem("token");
     try {
-        const res = await fetch("http://localhost:3000/api/auth/consultar", {
+        const res = await fetch(`${API_URL}/api/auth/consultar`, {
             method: "GET",
             headers: {
                 "Authorization": `Bearer ${token}`
@@ -200,7 +200,7 @@ async function guardarActualizacion() {
     }
     const token = localStorage.getItem("token");
 
-    const res = await fetch(`http://localhost:3000/api/auth/actualizar/${id_insumo}`, {
+    const res = await fetch(`${API_URL}/api/auth/actualizar/${id_insumo}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
@@ -232,7 +232,7 @@ async function eliminar(id_insumo) {
     if (!confirm("¿Seguro que deseas eliminar este insumo?")) return;
     const token = localStorage.getItem("token");
 
-    const res = await fetch(`http://localhost:3000/api/auth/eliminar/${id_insumo}`, {
+    const res = await fetch(`${API_URL}/api/auth/eliminar/${id_insumo}`, {
         method: "DELETE",
         headers: { "Authorization": `Bearer ${token}` }
     });
@@ -291,7 +291,7 @@ async function guardarEntrada() {
 
     const token = localStorage.getItem("token");
     
-    const res = await fetch("http://localhost:3000/api/auth/insumos/entrada",{
+    const res = await fetch(`${API_URL}/api/auth/insumos/entrada`,{
         method: "POST",
         headers: { 
             "Content-Type": "application/json",
@@ -368,7 +368,7 @@ async function guardarSalida() {
     }
     const token = localStorage.getItem("token");
     
-    const res = await fetch("http://localhost:3000/api/auth/insumos/salida",{
+    const res = await fetch(`${API_URL}/api/auth/insumos/salida`,{
         method: "POST",
         headers: { 
             "Content-Type": "application/json",
