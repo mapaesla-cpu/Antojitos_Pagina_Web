@@ -195,7 +195,7 @@ Antes de ejecutar el proyecto, asegúrate de tener instalado:
 Configura las siguientes variables en tu archivo `.env`:
 
 ```ini
-BD_PORT=3000
+PORT=3000
 
 # Conexión MySQL
 DB_HOST=localhost
