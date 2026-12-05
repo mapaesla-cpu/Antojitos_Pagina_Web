@@ -67,11 +67,20 @@ nav {
 /* Estilo para la barra de navegación en paneles y menú alternativo */
 .navbar {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-    padding: 15px 20px;
+    padding: 15px 40px;
     background: var(--navbar);
     border-bottom: 1px solid rgb(255, 255, 255, 0.8);
+    position: relative;
+}
+
+@media (min-width: 769px) {
+    .navbar .menu {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
 }
 
 /* Indicador visual de página activa */
@@ -1257,6 +1266,11 @@ h2 {
    Diseño Responsive Global (Sitio Público: Inicio, Menú, Contacto, Rastreo)
    ========================================================================== */
 @media (max-width: 1024px) {
+    #producto-menu .contenido-contendor-productos {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 20px;
+    }
+
     .cards-container {
         grid-template-columns: repeat(2, 1fr);
         padding: 40px 25px;
@@ -1308,7 +1322,44 @@ h2 {
 
     #producto-menu .titulo-categoria {
         font-size: 1.5rem;
-        padding: 0 15px;
+        padding: 0 20px;
+    }
+
+    /* Carrusel horizontal deslizable de productos solo en teléfonos */
+    #producto-menu {
+        padding: 25px 0;
+    }
+
+    #producto-menu .contenido-contendor-productos {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 16px;
+        padding: 10px 20px 20px;
+        justify-items: unset;
+    }
+
+    #producto-menu .producto-card {
+        flex: 0 0 82%;
+        max-width: 300px;
+        scroll-snap-align: center;
+    }
+
+    .cards-contenedor {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 16px;
+        padding: 10px 10px 20px;
+    }
+
+    .cards-contenedor .producto-card {
+        flex: 0 0 82%;
+        max-width: 300px;
+        scroll-snap-align: center;
     }
 
     .formulario-contacto {
