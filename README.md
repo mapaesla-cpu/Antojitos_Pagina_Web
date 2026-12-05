@@ -195,10 +195,11 @@ Antes de ejecutar el proyecto, asegúrate de tener instalado:
 Configura las siguientes variables en tu archivo `.env`:
 
 ```ini
-PORT=3000
+BD_PORT=3000
 
 # Conexión MySQL
 DB_HOST=localhost
+DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=
 DB_NAME=antojitos_db

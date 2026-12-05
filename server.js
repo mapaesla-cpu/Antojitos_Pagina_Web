@@ -92,7 +92,7 @@ app.get('/', (req, res) => {
 
 // ── Arranque del servidor ──────────────────────────────────────────────────
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.BD_PORT || process.env.PORT || 3000;
 
 /**
  * Middleware global de manejo de errores.
