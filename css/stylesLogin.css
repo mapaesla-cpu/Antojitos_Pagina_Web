@@ -23,12 +23,26 @@ body {
     background-image: url('/img/hamburguesaPrincipal.png');
     background-repeat: no-repeat;
     background-size: cover;
+    background-position: center;
     display: flex;
     justify-content: center;
     align-items: center;
     margin: 0;
-    height: 100vh;
+    min-height: 100vh;
     flex-direction: column;
+}
+main {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+.inicio, .registrarse, .recuperar {
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 header {
     background-color: var(--oscuro);
@@ -54,14 +68,12 @@ header {
 }
 .logo .tienda {color: var(--naranja);}
 
-.formulario-sesion {
-    width: 500px;
-    margin: auto;
-}
-.formulario-de-registro {
-    width: 400px;
-    margin: 200px;
-    margin-bottom: 10px;
+.formulario-sesion,
+.formulario-de-registro,
+.formulario-recuperar-contrasena {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
 }
 
 label{
@@ -150,3 +162,27 @@ footer {
     width: 100%;
 }
 footer span {color: var(--amarillo); font-weight: 700;}
+
+/* ==========================================================================
+   Diseño Responsive (Login, Registro y Recuperar Contraseña)
+   ========================================================================== */
+@media (max-width: 600px) {
+    .logo {
+        font-size: 2.2rem;
+    }
+
+    fieldset {
+        padding: 20px 15px;
+    }
+
+    legend {
+        font-size: 1.25rem;
+        top: 10px;
+    }
+
+    .formulario-sesion fieldset div {
+        flex-direction: column;
+        gap: 12px !important;
+        align-items: center;
+    }
+}

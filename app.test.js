@@ -218,14 +218,15 @@ describeFn('Suite Completa de Pruebas — Proyecto Antojitos', () => {
             assert.strictEqual(res.body.mensaje, 'El correo ya está registrado');
         });
 
-        testFn('POST /login/recuperar-contrasena — Debe responder 200 si el correo existe y 404 si no existe', async () => {
+        testFn('POST /login/recuperar-contrasena — Debe generar código si el correo existe (200) y responder 404 si no existe', async () => {
             // Correo existente
-            usuarioModel.buscarPorCorreo = async () => [{ id_usuario: 1, correo: 'admin@antojitos.com' }];
+            usuarioModel.buscarPorCorreo = async () => [{ id_usuario: 1, nombre: 'Admin', correo: 'admin@antojitos.com' }];
             const resOk = await ejecutarEndpoint([authController.recuperarContrasena], {
                 body: { correo: 'admin@antojitos.com' }
             });
             assert.strictEqual(resOk.status, 200);
-            assert.ok(resOk.body.mensaje.includes('instrucciones'));
+            assert.ok(resOk.body.mensaje.includes('código de verificación'));
+            assert.ok(authController.codigosRecuperacion.has('admin@antojitos.com'));
 
             // Correo inexistente
             usuarioModel.buscarPorCorreo = async () => [];
@@ -234,6 +235,30 @@ describeFn('Suite Completa de Pruebas — Proyecto Antojitos', () => {
             });
             assert.strictEqual(res404.status, 404);
             assert.strictEqual(res404.body.mensaje, 'Usuario no encontrado');
+        });
+
+        testFn('POST /login/restablecer-contrasena — Debe rechazar código inválido (400) y actualizar contraseña con código válido (200)', async () => {
+            usuarioModel.buscarPorCorreo = async () => [{ id_usuario: 1, nombre: 'Admin', correo: 'admin@antojitos.com' }];
+            await ejecutarEndpoint([authController.recuperarContrasena], {
+                body: { correo: 'admin@antojitos.com' }
+            });
+            const registro = authController.codigosRecuperacion.get('admin@antojitos.com');
+
+            // Código incorrecto
+            const resInvalido = await ejecutarEndpoint([authController.restablecerContrasena], {
+                body: { correo: 'admin@antojitos.com', codigo: '000000', nuevaContrasena: 'nuevaPassword123' }
+            });
+            assert.strictEqual(resInvalido.status, 400);
+            assert.strictEqual(resInvalido.body.mensaje, 'Código inválido o expirado.');
+
+            // Código válido
+            usuarioModel.actualizarContrasena = async () => ({ affectedRows: 1 });
+            const resOk = await ejecutarEndpoint([authController.restablecerContrasena], {
+                body: { correo: 'admin@antojitos.com', codigo: registro.codigo, nuevaContrasena: 'nuevaPassword123' }
+            });
+            assert.strictEqual(resOk.status, 200);
+            assert.ok(resOk.body.mensaje.includes('Contraseña restablecida'));
+            assert.strictEqual(authController.codigosRecuperacion.has('admin@antojitos.com'), false);
         });
 
         testFn('GET /usuario/sesion — Debe rechazar sin token (401) y retornar nombre y rol para el sidebar con token válido', async () => {

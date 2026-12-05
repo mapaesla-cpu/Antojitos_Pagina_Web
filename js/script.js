@@ -13,8 +13,21 @@ const hamburguesa = document.getElementById("hamburguesa-menu");
 const menu = document.getElementById("menu");
 
 if (hamburguesa && menu) {
-    hamburguesa.addEventListener("click", () => {
+    hamburguesa.addEventListener("click", (e) => {
+        e.stopPropagation();
         menu.classList.toggle("active");
+    });
+
+    menu.querySelectorAll("a").forEach(enlace => {
+        enlace.addEventListener("click", () => {
+            menu.classList.remove("active");
+        });
+    });
+
+    document.addEventListener("click", (e) => {
+        if (menu.classList.contains("active") && !menu.contains(e.target) && !hamburguesa.contains(e.target)) {
+            menu.classList.remove("active");
+        }
     });
 }
 
@@ -90,6 +103,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnCerrar && sidebar) {
         btnCerrar.addEventListener("click", () => {
             sidebar.classList.remove("visible");
+        });
+    }
+
+    if (sidebar) {
+        document.addEventListener("click", (e) => {
+            if (sidebar.classList.contains("visible") && !sidebar.contains(e.target) && (!btnHamburguesa || !btnHamburguesa.contains(e.target))) {
+                sidebar.classList.remove("visible");
+            }
         });
     }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,19 +7,35 @@
     <link rel="stylesheet" href="css/stylesLogin.css">
 </head>
 <body>
-    <header>
-        <div class="logo">Anto<span class="tienda">Jitos</span></div>
-    </header>
-
     <main>
         <section class="recuperar">
-            <form class="formulario-recuperar-contrasena">
+            <form class="formulario-recuperar-contrasena" id="form-recuperar">
+                <div class="logo">Anto<span class="tienda">Jitos</span></div>
                 <fieldset>
                     <legend>Recuperar Contraseña</legend>
-                    <label for="correo">Correo</label>
-                    <input type="email" id="correo" name="correo" placeholder="Correo" required>
-                    <button class="enviar-codigo-btn" type="submit" id="enviar-codigo-btn" name="enviar-codigo-btn">Enviar codigo</button> 
-                    <button class="volver-btn" type="submit" id="volver-btn" name="volver-btn">volver</button>
+
+                    <!-- Paso 1: Solicitar código al correo -->
+                    <div id="paso-correo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" placeholder="Ingresa tu correo registrado" required>
+                        <button class="enviar-codigo-btn" type="button" id="enviar-codigo-btn">Enviar código</button>
+                    </div>
+
+                    <!-- Paso 2: Ingresar código y nueva contraseña -->
+                    <div id="paso-restablecer" style="display: none;">
+                        <label for="codigo">Código de verificación</label>
+                        <input type="text" id="codigo" name="codigo" maxlength="6" placeholder="Código de 6 dígitos">
+
+                        <label for="nueva-contrasena">Nueva contraseña</label>
+                        <input type="password" id="nueva-contrasena" name="nueva-contrasena" minlength="6" placeholder="Mínimo 6 caracteres">
+
+                        <label for="confirmar-contrasena">Confirmar nueva contraseña</label>
+                        <input type="password" id="confirmar-contrasena" name="confirmar-contrasena" minlength="6" placeholder="Repite la nueva contraseña">
+
+                        <button class="recuperar-btn" type="button" id="restablecer-btn">Restablecer contraseña</button>
+                    </div>
+
+                    <button class="volver-btn" type="button" id="volver-btn">Volver al inicio de sesión</button>
                 </fieldset>
             </form>
         </section>
@@ -29,6 +45,6 @@
         <p>&copy; 2026 <span>AntoJitos</span> - Todos los derechos reservados.</p>
     </footer>
 
-    <script src="/js/login.js"></script>
+    <script src="/js/recuperar-contrasena.js"></script>
 </body>
 </html>

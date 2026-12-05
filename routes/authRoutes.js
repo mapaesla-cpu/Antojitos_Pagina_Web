@@ -28,8 +28,11 @@ router.post('/login', loginLimiter, authController.login);
 // POST /api/auth/login/registrarse → Crear nuevo usuario (registro desde login.html)
 router.post('/login/registrarse', authController.registrarse);
 
-// POST /api/auth/login/recuperar-contrasena → Recuperar contraseña
+// POST /api/auth/login/recuperar-contrasena → Enviar código de recuperación por correo
 router.post('/login/recuperar-contrasena', authController.recuperarContrasena);
+
+// POST /api/auth/login/restablecer-contrasena → Validar código y actualizar contraseña
+router.post('/login/restablecer-contrasena', authController.restablecerContrasena);
 
 // GET /api/auth/usuario/sesion → Obtener nombre y rol del usuario autenticado (requiere auth)
 router.get('/usuario/sesion', verificarToken, usuarioController.usuSesion);

@@ -131,8 +131,11 @@ nav a.activo {
 /* Botón de menú hamburguesa (para pantallas pequeñas) */
 .hamburguesa-menu {
     display: none;
-    font-size: 25px;
+    font-size: 26px;
     cursor: pointer;
+    color: var(--blanco);
+    padding: 4px 10px;
+    user-select: none;
 }
 
 /* Sección derecha de la barra de navegación (Buscador y Carrito) */
@@ -191,15 +194,23 @@ nav a.activo {
 
 /* Adaptación responsive del menú de navegación */
 @media (max-width: 768px) {
+    .navbar {
+        justify-content: space-between;
+        position: relative;
+    }
     .menu {
         position: absolute;
-        top: 60px;
+        top: 100%;
         left: 0;
         width: 100%;
         background: var(--oscuro);
         flex-direction: column;
         align-items: center;
         display: none;
+        padding: 15px 0;
+        gap: 15px;
+        z-index: 999;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
     .menu.active {
         display: flex;
@@ -1240,4 +1251,138 @@ h2 {
 .step.cancelado .step-icon {
     background-color: var(--rojo);
     color: white;
+}
+
+/* ==========================================================================
+   Diseño Responsive Global (Sitio Público: Inicio, Menú, Contacto, Rastreo)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 40px 25px;
+    }
+
+    .categorias-contenedor {
+        padding: 60px 25px;
+    }
+
+    .categorias-grid {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+        padding: 30px 15px;
+        gap: 15px;
+    }
+
+    .card {
+        height: auto;
+        min-height: 170px;
+    }
+
+    .categorias-contenedor {
+        padding: 40px 15px;
+    }
+
+    .categorias-grid {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 10px 0;
+    }
+
+    .categoria-item {
+        width: calc(50% - 12px);
+        min-width: 130px;
+    }
+
+    .menu-encabezado {
+        padding: 40px 15px 25px;
+    }
+
+    .menu-encabezado h1 {
+        font-size: 2rem;
+    }
+
+    #producto-menu .titulo-categoria {
+        font-size: 1.5rem;
+        padding: 0 15px;
+    }
+
+    .formulario-contacto {
+        width: 100%;
+        max-width: 94%;
+    }
+
+    .contacto {
+        min-height: auto;
+        padding: 25px 10px;
+    }
+
+    .rastreo-container {
+        width: 92%;
+        margin: 25px auto;
+        padding: 22px 15px;
+    }
+
+    .buscar-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .buscar-box input,
+    .buscar-box button {
+        width: 100%;
+        margin-top: 8px;
+        margin-bottom: 5px;
+    }
+
+    .info-pedido {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .timeline {
+        padding: 0;
+    }
+
+    .step-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .step-text {
+        font-size: 11px;
+    }
+
+    .modal-contenido {
+        width: 92%;
+        margin: 10% auto;
+        padding: 20px 15px;
+    }
+
+    #panel-carrito {
+        width: 100% !important;
+        max-width: 100vw;
+    }
+}
+
+@media (max-width: 480px) {
+    .categoria-item {
+        width: 100%;
+    }
+
+    .identidad h2 {
+        font-size: 1.7rem;
+    }
+
+    .flecha {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
 }
