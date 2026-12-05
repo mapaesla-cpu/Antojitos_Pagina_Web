@@ -6,4 +6,4 @@
  *              const API_URL = 'https://tu-backend.onrender.com';
  */
 
-const API_URL = 'http://localhost:3000';
+const API_URL = 'https://antojitos-api.onrender.com';
