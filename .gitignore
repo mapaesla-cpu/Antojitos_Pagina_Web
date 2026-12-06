@@ -7,3 +7,6 @@ node_modules/
 
 # Ignorar carpetas de configuración del editor
 .vscode/
+
+#Ignorar archivo de base de datos
+antojitos_db.sql/
